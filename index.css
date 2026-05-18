@@ -77,6 +77,8 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 1001;
 }
 
 .nav-logo {
@@ -109,11 +111,14 @@ img {
   color: var(--text-primary);
   cursor: pointer;
   padding: 8px;
+  position: relative;
+  z-index: 1001;
 }
 
-.nav-toggle i {
-  width: 24px;
-  height: 24px;
+.nav-toggle i, .nav-toggle svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 /* ===== Hero Section ===== */
@@ -266,8 +271,7 @@ img {
 }
 
 .btn i {
-  width: 20px;
-  height: 20px;
+  font-size: 20px;
 }
 
 /* ===== Sections ===== */
@@ -473,6 +477,12 @@ section {
   text-align: center;
 }
 
+.contact .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .contact-text {
   color: var(--text-secondary);
   font-size: 1.1rem;
@@ -482,8 +492,9 @@ section {
 .social-links {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 16px;
-  margin-top: 32px;
+  margin: 32px;
 }
 
 .social-link {
@@ -507,8 +518,7 @@ section {
 }
 
 .social-link i {
-  width: 24px;
-  height: 24px;
+  font-size: 20px;
 }
 
 /* ===== Footer ===== */
@@ -554,6 +564,7 @@ section {
     transform: translateY(-100%);
     opacity: 0;
     transition: all 300ms ease;
+    z-index: 999;
   }
 
   .nav-menu.active {

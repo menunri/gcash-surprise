@@ -1,7 +1,4 @@
-// ===== Initialize Lucide Icons =====
-document.addEventListener('DOMContentLoaded', () => {
-  lucide.createIcons();
-});
+
 
 // ===== Mobile Navigation Toggle =====
 const navToggle = document.getElementById('navToggle');
