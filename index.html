@@ -3,250 +3,208 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Karl Edrich Lavarias | Portfolio</title>
     <link rel="stylesheet" href="index.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <div class="ambient-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar glass">
       <div class="nav-container">
-        <a href="#" class="nav-logo">KL</a>
-        <button
-          class="nav-toggle"
-          id="navToggle"
-          aria-label="Toggle navigation"
-        >
+        <a href="#" class="nav-logo">KEL.</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
           <i class="fa-solid fa-bars"></i>
         </button>
-        <ul class="nav-menu" id="navMenu">
+        <ul class="nav-menu glass-menu" id="navMenu">
           <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero" id="hero">
-      <div class="hero-bg">
-        <div class="floating-shape shape-1"></div>
-        <div class="floating-shape shape-2"></div>
-        <div class="floating-shape shape-3"></div>
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-title">Karl Edrich Lavarias</h1>
-        <p class="hero-subtitle">Full Stack Developer</p>
+      <div class="hero-content fade-in">
+        <h1 class="hero-title">Karl Edrich L. Lavarias</h1>
+        <p class="hero-subtitle">Solutions Engineer & Full Stack Developer</p>
         <p class="hero-tagline">
-          <span class="typing-text" id="typingText"></span>
-          <span class="cursor">|</span>
+          <span class="typing-text" id="typingText"></span><span class="cursor">|</span>
         </p>
         <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            <i class="fa-brands fa-github"></i>
-            GitHub
-          </a>
+          <a href="#projects" class="btn btn-primary glass-btn">View Projects</a>
+          <a href="#contact" class="btn btn-secondary glass-btn">Contact Me</a>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
     <section class="about" id="about">
-      <div class="container">
+      <div class="container fade-in">
         <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-avatar">
-            <span>KL</span>
-          </div>
+        <div class="about-content glass-card">
           <div class="about-text">
             <p>
-              Passionate developer with a love for creating elegant, efficient
-              solutions. I enjoy building web applications that make a
-              difference and constantly learning new technologies to stay at the
-              forefront of web development.
+              I am an Information Technology graduate specializing in Cybersecurity from the Universidad de Manila. As a passionate developer and Solutions Engineer, I specialize in engineering automated workflows, designing intuitive user interfaces, and building secure, scalable applications from the ground up.
             </p>
+            
+            <h3 class="subsection-title">Education</h3>
+            <ul class="education-list">
+              <li><strong>BS Information Technology (Cybersecurity)</strong> - Universidad de Manila (2026)</li>
+              <li><strong>Senior High School (STEM)</strong> - Arellano Juan Sumulong Campus (2022)</li>
+            </ul>
+
+            <h3 class="subsection-title">Core Skills & Technologies</h3>
             <div class="skills">
-              <span class="skill-badge"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
-              <span class="skill-badge"><i class="fa-brands fa-react"></i> React 18</span>
-              <span class="skill-badge"><i class="fa-solid fa-bolt"></i> Vite</span>
-              <span class="skill-badge"><i class="fa-brands fa-css3-alt"></i> TailwindCSS</span>
-              <span class="skill-badge"><i class="fa-brands fa-node-js"></i> Express.js</span>
-              <span class="skill-badge"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-              <span class="skill-badge"><i class="fa-solid fa-fire"></i> Supabase</span>
-              <span class="skill-badge"><i class="fa-solid fa-shield-halved"></i> JWT</span>
-              <span class="skill-badge"><i class="fa-solid fa-code-branch"></i> Git</span>
+              <span class="skill-badge glass-badge"><i class="fa-brands fa-html5"></i> HTML/CSS/JS</span>
+              <span class="skill-badge glass-badge"><i class="fa-brands fa-react"></i> React.js</span>
+              <span class="skill-badge glass-badge"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="skill-badge glass-badge"><i class="fa-solid fa-bolt"></i> Capacitor.js</span>
+              <span class="skill-badge glass-badge"><i class="fa-solid fa-desktop"></i> Electron.js</span>
+              <span class="skill-badge glass-badge"><i class="fa-solid fa-database"></i> MySQL / Supabase</span>
+              <span class="skill-badge glass-badge"><i class="fa-solid fa-shield-halved"></i> Burp Suite</span>
+              <span class="skill-badge glass-badge"><i class="fa-solid fa-code"></i> AppScript / Gscript</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <section class="experience" id="experience">
+      <div class="container fade-in">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item glass-card">
+            <div class="timeline-date">Nov 2025 - May 2026</div>
+            <h3 class="timeline-title">Solutions Engineer | IT Consultant</h3>
+            <h4 class="timeline-company">Confidential Holdings</h4>
+            <ul class="timeline-desc">
+              <li>Orchestrated cross-functional requirement-gathering sessions to define project scope and technical roadmaps.</li>
+              <li>Authored user stories and acceptance criteria in Jira, streamlining sprint planning.</li>
+              <li>Engineered and deployed automated workflows for legacy manual processes.</li>
+              <li>Designed high-performance UIs for customer-facing and internal dashboards.</li>
+            </ul>
+          </div>
+          
+          <div class="timeline-item glass-card">
+            <div class="timeline-date">Dec 2023 - Mar 2025</div>
+            <h3 class="timeline-title">LGU Representative</h3>
+            <h4 class="timeline-company">Public Employment Service Office - City of Manila</h4>
+            <ul class="timeline-desc">
+              <li>Monitored the end-to-end execution of a large-scale financial distribution system.</li>
+              <li>Audited complex financial records to facilitate the liquidation of funds, demonstrating rigorous attention to detail.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="projects" id="projects">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
+      <div class="container fade-in">
+        <h2 class="section-title">Featured Projects</h2>
         <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <div class="project-image">
-              <div class="project-placeholder">
-                <img src="img/bibliotica.png" alt="BIBLIOTECA project screenshot" />
-              </div>
-            </div>
+          
+          <article class="project-card glass-card">
             <div class="project-content">
-              <h3 class="project-title">BIBLIOTECA: Library Management System</h3>
+              <h3 class="project-title">HRIS Application</h3>
               <p class="project-description">
-                A full-stack library management system with authentication, book catalog management,
-                user management, and secure password hashing using modern web technologies.
+                Developed custom web interfaces to digitize technical assessment pipelines. Integrated third-party assessment tools via REST APIs and designed custom DocTypes and database schemas to capture granular performance metrics.
               </p>
               <div class="project-tags">
-                <span class="tag">React 18</span>
-                <span class="tag">Vite</span>
-                <span class="tag">TailwindCSS</span>
-                <span class="tag">Express.js</span>
-                <span class="tag">Supabase</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">JWT</span>
-                <span class="tag">bcryptjs</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/menunri/bibliotica" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github"></i> Code</a
-                >
-                <a href="https://bibiliotica.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-solid fa-external-link"></i> Demo</a
-                >
+                <span class="tag glass-tag">REST APIs</span>
+                <span class="tag glass-tag">Database Design</span>
+                <span class="tag glass-tag">Web Dev</span>
               </div>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article class="project-card">
-            <div class="project-image">
-              <div class="project-placeholder">
-                <img src="img/trusight.png" alt="TruSight project screenshot" />
-              </div>
-            </div>
+          <article class="project-card glass-card">
             <div class="project-content">
-              <h3 class="project-title"> TruSight: Phishing Detection Tool Application</h3>
+              <h3 class="project-title">TruSight: Phishing Detection App</h3>
               <p class="project-description">
-                A mobile application that empowers users to detect, prevent, 
-                and respond to online fraud and phishing attempts, ensuring safer 
-                digital communication.
+                Sole architect and full-stack developer for a mobile app empowering users to detect online fraud. Engineered an automated scam detection engine and real-time AI chatbot using Capacitor.js.
               </p>
               <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Capacitor.js</span>
+                <span class="tag glass-tag">Capacitor.js</span>
+                <span class="tag glass-tag">JS/HTML/CSS</span>
+                <span class="tag glass-tag">AI Chatbot</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/menunri/TruSight" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github"></i> Code</a
-                >
-                <a href="https://menunri.github.io/TruSight/" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-solid fa-external-link"></i> Demo</a
-                >
+                <a href="https://github.com/menunri/TruSight" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                <a href="https://menunri.github.io/TruSight/" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
               </div>
             </div>
           </article>
 
-          <!-- Project 3 -->
-          <article class="project-card">
-            <div class="project-image">
-              <div class="project-placeholder">
-                <img src="img/windsor.png" alt="Windsor Residences project screenshot" />
-              </div>
-            </div>
+          <article class="project-card glass-card">
             <div class="project-content">
-              <h3 class="project-title">Web-Based Application for Hiyori Suites, Hampton Residences, 
-                and Windsor Residences with 360-degree Virtual Tours and Narrow AI Chatbot</h3>
+              <h3 class="project-title">Virtual Tours & AI Chatbot App</h3>
               <p class="project-description">
-                A web-based application for Hiyori suites, Hampton Residences, and Windsor Residences with 360-degree virtual tours 
-                and Narrow AI chatbot
+                Lead developer for a web app featuring 360-degree virtual tours and a Narrow AI chatbot for Hiyori Suites and others. Optimized database schemas and multi-property booking workflows.
               </p>
               <div class="project-tags">  
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Supabase</span>
-                <span class="tag">Electron.js</span>
+                <span class="tag glass-tag">Electron.js</span>
+                <span class="tag glass-tag">Supabase</span>
+                <span class="tag glass-tag">Virtual Tours</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/menunri/Windsor" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github"></i> Code</a
-                >
-                <a href="https://menunri.github.io/Windsor/#" class="project-link" target="_blank" rel="noopener noreferrer"
-                  ><i class="fa-solid fa-external-link"></i> Demo</a
-                >
+                <a href="https://github.com/menunri/Windsor" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                <a href="https://menunri.github.io/Windsor/#" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
               </div>
             </div>
           </article>
+
+          <article class="project-card glass-card">
+            <div class="project-content">
+              <h3 class="project-title">BIBLIOTICA: Online Library System</h3>
+              <p class="project-description">
+                Engineered a comprehensive online library platform with an administrative dashboard, secure checkout pipelines, and a real-time inventory management engine.
+              </p>
+              <div class="project-tags">
+                <span class="tag glass-tag">React 18</span>
+                <span class="tag glass-tag">Express.js</span>
+                <span class="tag glass-tag">PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/menunri/bibliotica" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
+                <a href="https://bibiliotica.vercel.app/" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
     <section class="contact" id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-text">
-          Feel free to reach out if you'd like to collaborate or just say hello!
-        </p>
-        <a href="mailto:john.doe@email.com" class="btn btn-primary btn-large">
-          <i class="fa-solid fa-envelope"></i>
-          karledrichlavarias@gmail.com
-        </a>
- <!--  
-        <div class="social-links">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="GitHub"
-          >
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="LinkedIn"
-          >
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Twitter"
-          >
-            <i class="fa-brands fa-x-twitter"></i>
+      <div class="container fade-in">
+        <div class="glass-card contact-card">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="contact-text">
+            For every problem that comes my way, I find a solution to pave the way. <br/> Feel free to reach out to discuss opportunities or collaborations!
+          </p>
+          <div class="contact-details">
+            <p><i class="fa-solid fa-location-dot"></i> 625 Bulacan St. Gagalangin Tondo, Manila</p>
+            <p><i class="fa-solid fa-phone"></i> +63 994 483 2036</p>
+          </div>
+          <a href="mailto:aujsclavariaskarledrich@gmail.com" class="btn btn-primary glass-btn btn-large mt-4">
+            <i class="fa-solid fa-envelope"></i>
+            aujsclavariaskarledrich@gmail.com
           </a>
         </div>
--->
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer glass">
       <div class="container">
-        <p>&copy; Karl Lavarias. For every problem that comes my way, I find a solution to pave the way.</p>
+        <p>&copy; 2026 Karl Edrich Lavarias. Designed with Glassmorphism.</p>
       </div>
     </footer>
 

@@ -1,5 +1,3 @@
-
-
 // ===== Mobile Navigation Toggle =====
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
@@ -18,11 +16,12 @@ document.querySelectorAll('.nav-link').forEach(link => {
 // ===== Typing Animation =====
 const typingText = document.getElementById('typingText');
 const phrases = [
-  'Building scalable web applications',
-  'Creating seamless user experiences',
-  'Turning ideas into digital reality',
-  'Writing clean, efficient code'
+  'Specializing in Cybersecurity.',
+  'Building scalable web applications.',
+  'Automating legacy workflows.',
+  'Engineering digital solutions.'
 ];
+
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -42,33 +41,34 @@ function typeEffect() {
   }
 
   if (!isDeleting && charIndex === currentPhrase.length) {
-    typingSpeed = 2000;
+    typingSpeed = 2000; // Pause at end of phrase
     isDeleting = true;
   } else if (isDeleting && charIndex === 0) {
     isDeleting = false;
     phraseIndex = (phraseIndex + 1) % phrases.length;
-    typingSpeed = 500;
+    typingSpeed = 500; // Pause before new phrase
   }
 
   setTimeout(typeEffect, typingSpeed);
 }
 
+// Initialize typing effect
 typeEffect();
 
-// ===== Scroll Animations =====
+// ===== Scroll Animations (Fade-in on scroll) =====
 const fadeElements = document.querySelectorAll('.fade-in');
 
 const observerOptions = {
   root: null,
   rootMargin: '0px',
-  threshold: 0.1
+  threshold: 0.15 // Trigger when 15% visible
 };
 
-const fadeObserver = new IntersectionObserver((entries) => {
+const fadeObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      fadeObserver.unobserve(entry.target);
+      observer.unobserve(entry.target); // Stop observing once visible
     }
   });
 }, observerOptions);
