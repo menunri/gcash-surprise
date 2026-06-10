@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karl Edrich Lavarias | Portfolio</title>
+    <link rel="icon" href="img/brand-logo.png" type="image/png">
     <link rel="stylesheet" href="index.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,14 +13,19 @@
   </head>
   <body>
     <div class="ambient-bg">
+      <canvas id="particle-canvas"></canvas>
       <div class="blob blob-1"></div>
       <div class="blob blob-2"></div>
       <div class="blob blob-3"></div>
     </div>
+    
+    <div class="scroll-progress" id="scrollProgress"></div>
 
     <nav class="navbar glass">
       <div class="nav-container">
-        <a href="#" class="nav-logo">KEL.</a>
+        <a href="#" class="nav-logo">
+          <img src="img/brand-logo-1.png" alt="KEL Logo" class="logo-img">
+        </a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -34,7 +40,7 @@
 
     <section class="hero" id="hero">
       <div class="hero-content fade-in">
-        <h1 class="hero-title">Karl Edrich L. Lavarias</h1>
+        <h1 class="hero-title">Karl Edrich Lavarias</h1>
         <p class="hero-subtitle">Solutions Engineer & Full Stack Developer</p>
         <p class="hero-tagline">
           <span class="typing-text" id="typingText"></span><span class="cursor">|</span>
@@ -81,7 +87,7 @@
       <div class="container fade-in">
         <h2 class="section-title">Work Experience</h2>
         <div class="timeline">
-          <div class="timeline-item glass-card">
+          <div class="timeline-item glass-card slide-left">
             <div class="timeline-date">Nov 2025 - May 2026</div>
             <h3 class="timeline-title">Solutions Engineer | IT Consultant</h3>
             <h4 class="timeline-company">Confidential Holdings</h4>
@@ -93,7 +99,7 @@
             </ul>
           </div>
           
-          <div class="timeline-item glass-card">
+          <div class="timeline-item glass-card slide-right">
             <div class="timeline-date">Dec 2023 - Mar 2025</div>
             <h3 class="timeline-title">LGU Representative</h3>
             <h4 class="timeline-company">Public Employment Service Office - City of Manila</h4>
@@ -197,6 +203,10 @@
           <a href="mailto:aujsclavariaskarledrich@gmail.com" class="btn btn-primary glass-btn btn-large mt-4">
             <i class="fa-solid fa-envelope"></i>
             aujsclavariaskarledrich@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/karl-edrich-lavarias-395b403a7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary glass-btn btn-large mt-4">
+            <i class="fa-brands fa-linkedin"></i>
+            LinkedIn Profile
           </a>
         </div>
       </div>
