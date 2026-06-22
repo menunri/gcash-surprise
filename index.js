@@ -353,3 +353,209 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 skillBadges.forEach(badge => {
   badge.classList.remove('visible');
 });
+
+// ===== Projects Data & Render System =====
+const projects = [
+  {
+    title: "HRIS Application",
+    description: "Developed custom web interfaces to digitize technical assessment pipelines. Integrated third-party assessment tools via REST APIs and designed custom DocTypes and database schemas to capture granular performance metrics.",
+    tags: ["REST APIs", "Database Design", "Web Dev"],
+    image: "img/coco-preview.png",
+    github: null,
+    demo: null
+  },
+  {
+    title: "TruSight: Phishing Detection App",
+    description: "Sole architect and full-stack developer for a mobile app empowering users to detect online fraud. Engineered an automated scam detection engine and real-time AI chatbot using Capacitor.js.",
+    tags: ["Capacitor.js", "JS/HTML/CSS", "AI Chatbot"],
+    image: "img/tru-sight-preview.png",
+    github: "https://github.com/menunri/TruSight",
+    demo: "https://menunri.github.io/TruSight/"
+  },
+  {
+    title: "Virtual Tours & AI Chatbot App",
+    description: "Lead developer for a web app featuring 360-degree virtual tours and a Narrow AI chatbot for Hiyori Suites and others. Optimized database schemas and multi-property booking workflows.",
+    tags: ["Electron.js", "Supabase", "Virtual Tours"],
+    image: "img/virtual-tour-preview.png",
+    github: "https://github.com/menunri/Windsor",
+    demo: "https://menunri.github.io/Windsor/#"
+  },
+  {
+    title: "BIBLIOTICA: Online Library System",
+    description: "Engineered a comprehensive online library platform with an administrative dashboard, secure checkout pipelines, and a real-time inventory management engine.",
+    tags: ["React 18", "Express.js", "PostgreSQL"],
+    image: "img/bibliotica-preview.png",
+    github: "https://github.com/menunri/bibliotica",
+    demo: "https://bibiliotica.vercel.app/"
+  },
+  {
+    title: "Windsor Residence - Inquiry Website",
+    description: "A modern inquiry-based website for Windsor Residence where public users can browse rooms and submit inquiries without registration, while administrators can manage rooms and respond to user inquiries.",
+    tags: ["React 18", "Vite", "TailwindCSS", "Express.js", "Supabase"],
+    image: "img/windsor-inquiry-preview.png",
+    github: "https://github.com/windsoradmin0-cmd/Windsor",
+    demo: "https://windsor-lilac.vercel.app/"
+  }
+];
+
+// ===== Project Modal Portal System =====
+const modal = document.getElementById('projectModal');
+const modalClose = document.getElementById('modalClose');
+const modalBackdrop = document.querySelector('.modal-backdrop');
+
+function openProjectModal(project) {
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDescription = document.getElementById('modalDescription');
+  const modalTags = document.getElementById('modalTags');
+  const modalLinks = document.getElementById('modalLinks');
+
+  // Populate modal content
+  modalImage.innerHTML = project.image 
+    ? `<img src="${project.image}" alt="${project.title} preview">` 
+    : '';
+  modalTitle.textContent = project.title;
+  modalDescription.textContent = project.description;
+  
+  modalTags.innerHTML = project.tags.map(tag => `<span class="tag glass-tag">${tag}</span>`).join('');
+  
+  modalLinks.innerHTML = (project.github || project.demo)
+    ? `
+        ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary glass-btn"><i class="fa-brands fa-github"></i> View Code</a>` : ''}
+        ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary glass-btn"><i class="fa-solid fa-external-link"></i> Live Demo</a>` : ''}
+      `
+    : '';
+
+  // Open modal
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close modal event listeners
+modalClose.addEventListener('click', closeProjectModal);
+modalBackdrop.addEventListener('click', closeProjectModal);
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('active')) {
+    closeProjectModal();
+  }
+});
+
+function renderProjects() {
+  const projectsGrid = document.getElementById('projectsGrid');
+  if (!projectsGrid) return;
+  
+  projectsGrid.innerHTML = projects.map(project => {
+    const imageHtml = project.image 
+      ? `<div class="project-image"><img src="${project.image}" alt="${project.title} preview" loading="lazy"></div>` 
+      : '';
+    
+    const tagsHtml = project.tags.map(tag => `<span class="tag glass-tag">${tag}</span>`).join('');
+    
+    return `
+      <article class="project-card glass-card" data-project-index="${projects.indexOf(project)}">
+        ${imageHtml}
+        <div class="project-content">
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-description">${project.description}</p>
+          <div class="project-tags">${tagsHtml}</div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  
+  // Add click handlers to open modal
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const index = parseInt(card.dataset.projectIndex);
+      openProjectModal(projects[index]);
+    });
+  });
+  
+  // Re-initialize 3D tilt for new cards
+  initProjectCardTilt();
+}
+
+function initProjectCardTilt() {
+  const newCards = document.querySelectorAll('.project-card:not(.tilt-initialized)');
+  newCards.forEach(card => {
+    card.classList.add('tilt-initialized');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / centerY * -8;
+      const rotateY = (x - centerX) / centerX * 8;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+}
+
+// Render projects on page load
+renderProjects();
+
+// ===== Inquiry Form with EmailJS =====
+const inquiryForm = document.getElementById('inquiryForm');
+const formStatus = document.getElementById('formStatus');
+
+if (inquiryForm) {
+  inquiryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+    const btnText = submitBtn.querySelector('span');
+    const btnIcon = submitBtn.querySelector('i');
+    
+    // Set loading state
+    submitBtn.classList.add('loading');
+    btnIcon.className = 'fa-solid fa-spinner';
+    btnText.textContent = 'Sending...';
+    
+    // Get form data
+    const formData = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      subject: document.getElementById('subject').value,
+      message: document.getElementById('message').value
+    };
+    
+    try {
+      await emailjs.send('service_9u36zmo', 'template_k3f55vw', formData);
+      
+      // Success state
+      formStatus.className = 'form-status success';
+      formStatus.innerHTML = '<i class="fa-solid fa-check-circle"></i> Message sent successfully! I\'ll get back to you soon.';
+      inquiryForm.reset();
+      
+    } catch (error) {
+      // Error state
+      formStatus.className = 'form-status error';
+      formStatus.innerHTML = '<i class="fa-solid fa-exclamation-circle"></i> Oops! Something went wrong. Please try again or email me directly.';
+      console.error('EmailJS Error:', error);
+    }
+    
+    // Reset button state
+    submitBtn.classList.remove('loading');
+    btnIcon.className = 'fa-solid fa-paper-plane';
+    btnText.textContent = 'Send Message';
+    
+    // Clear status message after 5 seconds
+    setTimeout(() => {
+      formStatus.className = 'form-status';
+      formStatus.innerHTML = '';
+    }, 5000);
+  });
+}

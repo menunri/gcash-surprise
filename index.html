@@ -10,6 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      (function() {
+        emailjs.init("bZFBNSvQHoR-OeKus");
+      })();
+    </script>
   </head>
   <body>
     <div class="ambient-bg">
@@ -115,79 +121,30 @@
     <section class="projects" id="projects">
       <div class="container fade-in">
         <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
-          
-          <article class="project-card glass-card">
-            <div class="project-content">
-              <h3 class="project-title">HRIS Application</h3>
-              <p class="project-description">
-                Developed custom web interfaces to digitize technical assessment pipelines. Integrated third-party assessment tools via REST APIs and designed custom DocTypes and database schemas to capture granular performance metrics.
-              </p>
-              <div class="project-tags">
-                <span class="tag glass-tag">REST APIs</span>
-                <span class="tag glass-tag">Database Design</span>
-                <span class="tag glass-tag">Web Dev</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-card">
-            <div class="project-content">
-              <h3 class="project-title">TruSight: Phishing Detection App</h3>
-              <p class="project-description">
-                Sole architect and full-stack developer for a mobile app empowering users to detect online fraud. Engineered an automated scam detection engine and real-time AI chatbot using Capacitor.js.
-              </p>
-              <div class="project-tags">
-                <span class="tag glass-tag">Capacitor.js</span>
-                <span class="tag glass-tag">JS/HTML/CSS</span>
-                <span class="tag glass-tag">AI Chatbot</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/menunri/TruSight" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                <a href="https://menunri.github.io/TruSight/" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-card">
-            <div class="project-content">
-              <h3 class="project-title">Virtual Tours & AI Chatbot App</h3>
-              <p class="project-description">
-                Lead developer for a web app featuring 360-degree virtual tours and a Narrow AI chatbot for Hiyori Suites and others. Optimized database schemas and multi-property booking workflows.
-              </p>
-              <div class="project-tags">  
-                <span class="tag glass-tag">Electron.js</span>
-                <span class="tag glass-tag">Supabase</span>
-                <span class="tag glass-tag">Virtual Tours</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/menunri/Windsor" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                <a href="https://menunri.github.io/Windsor/#" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card glass-card">
-            <div class="project-content">
-              <h3 class="project-title">BIBLIOTICA: Online Library System</h3>
-              <p class="project-description">
-                Engineered a comprehensive online library platform with an administrative dashboard, secure checkout pipelines, and a real-time inventory management engine.
-              </p>
-              <div class="project-tags">
-                <span class="tag glass-tag">React 18</span>
-                <span class="tag glass-tag">Express.js</span>
-                <span class="tag glass-tag">PostgreSQL</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/menunri/bibliotica" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> Code</a>
-                <a href="https://bibiliotica.vercel.app/" target="_blank" class="project-link"><i class="fa-solid fa-external-link"></i> Demo</a>
-              </div>
-            </div>
-          </article>
-
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Projects rendered dynamically via JavaScript -->
         </div>
       </div>
     </section>
+
+    <!-- Project Modal / Portal -->
+    <div class="project-modal" id="projectModal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content glass-card">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fa-solid fa-times"></i>
+        </button>
+        <div class="modal-body">
+          <div class="modal-image" id="modalImage"></div>
+          <div class="modal-info">
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-tags" id="modalTags"></div>
+            <div class="modal-links" id="modalLinks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <section class="contact" id="contact">
       <div class="container fade-in">
@@ -196,14 +153,41 @@
           <p class="contact-text">
             For every problem that comes my way, I find a solution to pave the way. <br/> Feel free to reach out to discuss opportunities or collaborations!
           </p>
+          
+          <form class="inquiry-form" id="inquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary glass-btn btn-large">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+          
+          <div class="contact-divider">
+            <span>or reach out directly</span>
+          </div>
+          
           <div class="contact-details">
             <p><i class="fa-solid fa-location-dot"></i> 625 Bulacan St. Gagalangin Tondo, Manila</p>
             <p><i class="fa-solid fa-phone"></i> +63 994 483 2036</p>
           </div>
-          <a href="mailto:aujsclavariaskarledrich@gmail.com" class="btn btn-primary glass-btn btn-large mt-4">
-            <i class="fa-solid fa-envelope"></i>
-            aujsclavariaskarledrich@gmail.com
-          </a>
           <a href="https://www.linkedin.com/in/karl-edrich-lavarias-395b403a7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary glass-btn btn-large mt-4">
             <i class="fa-brands fa-linkedin"></i>
             LinkedIn Profile
